@@ -1,0 +1,29 @@
+name: Build ChessMind APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Extract project
+        run: |
+          unzip ChessMind-Android-Project.zip -d project
+          cd project
+          gradle assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ChessMind-APK
+          path: project/app/build/outputs/apk/debug/app-debug.apk
+          
